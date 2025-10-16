@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'login_screen.dart'; // Navigasi kembali ke Login Screen
+import 'login_screen.dart';
 
 // Palet Warna (dijaga konsisten dengan login screen)
 const Color kPrimaryRed = Color(0xFFC81D1D);
@@ -31,13 +31,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Menggunakan struktur Stack yang sama untuk konsistensi tema
       body: Stack(
         children: [
-          // Latar Belakang Dinamis Khas Persona 5
           _buildDynamicBackground(),
 
-          // Konten Registrasi
           SafeArea(
             child: Container(
               margin: const EdgeInsets.all(12.0),
@@ -53,7 +50,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       const SizedBox(height: 40),
-                      // Judul halaman
                       const Text(
                         'CREATE ACCOUNT',
                         textAlign: TextAlign.center,
@@ -93,7 +89,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         ),
                       ),
                       const SizedBox(height: 25),
-                      // Input field untuk konfirmasi password
                       TextField(
                         controller: _confirmPasswordController,
                         obscureText: !_isConfirmPasswordVisible,
@@ -119,8 +114,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       const SizedBox(height: 50),
                       ElevatedButton(
                         onPressed: () {
-                          // TODO: Tambahkan validasi dan logika registrasi di sini
-                          // Setelah registrasi berhasil, kembali ke halaman login
                           Navigator.of(context).pushReplacement(
                             MaterialPageRoute(
                                 builder: (context) => const LoginScreen()),
@@ -136,7 +129,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ),
                         ),
                         child: const Text(
-                          'Register', // Teks tombol diubah
+                          'Register',
                           style: TextStyle(
                             fontFamily: 'Persona',
                             color: kBlack,
@@ -145,8 +138,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 10),
-                      // Tombol untuk kembali ke halaman login
                       TextButton(
                         onPressed: () {
                           Navigator.of(context).pushReplacement(
@@ -172,7 +163,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 
-  // Widget dan fungsi helper di-copy dari login_screen agar tampilan sama persis
   Widget _buildDynamicBackground() {
     return Container(
       color: kPrimaryRed,
@@ -214,7 +204,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 }
 
-// Class CustomPainter juga di-copy untuk menggambar background
 class DiagonalPainter extends CustomPainter {
   final Color color;
   final bool isReversed;

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'dashboard_screen.dart'; // File tujuan setelah login
-import 'register_screen.dart'; // <-- IMPORT HALAMAN REGISTER DI SINI
+import 'dashboard_screen.dart';
+import 'register_screen.dart';
 
 // Palet Warna
 const Color kPrimaryRed = Color(0xFFC81D1D);
@@ -26,13 +26,11 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  // --- FUNGSI BARU UNTUK VALIDASI LOGIN ---
   void _login() {
     final String username = _usernameController.text.trim();
     final String password = _passwordController.text.trim();
 
     if (username.isEmpty || password.isEmpty) {
-      // Tampilkan SnackBar jika ada field yang kosong
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           backgroundColor: kBlack,
@@ -43,7 +41,6 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
       );
     } else {
-      // Navigasi ke DashboardScreen jika semua field terisi
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (context) => const DashboardScreen()),
       );
@@ -55,10 +52,8 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: kPrimaryRed,
-      // Menggunakan Stack untuk menumpuk latar belakang dinamis dan konten login
       body: Stack(
         children: [
-          // Konten Login
           SafeArea(
             child: Container(
               margin: const EdgeInsets.all(12.0),
@@ -72,7 +67,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Image.asset(
-                      'images/logo.png', // Path aset yang benar
+                      'images/logo.png',
                       height: 200,
                     ),
                     const SizedBox(height: 50),
@@ -105,7 +100,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 50),
                     ElevatedButton(
-                      // Panggil fungsi _login saat tombol ditekan
                       onPressed: _login,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: kOffWhite,
@@ -126,11 +120,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ),
-                    // -- WIDGET BARU DITAMBAHKAN DI SINI --
                     const SizedBox(height: 10),
                     TextButton(
                       onPressed: () {
-                        // Navigasi ke RegisterScreen
                         Navigator.of(context).push(
                           MaterialPageRoute(
                             builder: (context) => const RegisterScreen(),
@@ -154,7 +146,6 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  // Fungsi helper untuk dekorasi input field
   InputDecoration buildInputDecoration(String label, {Widget? suffixIcon}) {
     return InputDecoration(
       filled: true,
@@ -173,7 +164,6 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 }
 
-// Class CustomPainter untuk menggambar bentuk diagonal
 class DiagonalPainter extends CustomPainter {
   final Color color;
   final bool isReversed;
@@ -186,13 +176,11 @@ class DiagonalPainter extends CustomPainter {
     final path = Path();
 
     if (isReversed) {
-      // Menggambar dari kanan ke kiri bawah
       path.moveTo(size.width, 0);
       path.lineTo(size.width * 0.7, 0);
       path.lineTo(0, size.height);
       path.lineTo(size.width, size.height);
     } else {
-      // Menggambar dari kiri ke kanan bawah
       path.moveTo(0, 0);
       path.lineTo(size.width * 0.3, 0);
       path.lineTo(size.width, size.height);

@@ -33,7 +33,7 @@ class DashboardScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Image.asset(
-                      'images/locolored.png', // Pastikan path ini benar
+                      'images/locolored.png',
                       height: 50,
                     ),
                     const SizedBox(width: 16),
@@ -87,16 +87,14 @@ class DashboardScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 20),
 
-                    // --- 2. TOMBOL LOGOUT DITAMBAHKAN DI SINI ---
                     DashboardButton(
                       iconWidget: const Icon(
-                        Icons.logout, // Icon untuk logout
+                        Icons.logout,
                         color: kOffWhite,
                         size: 24,
                       ),
                       text: 'Logout',
                       onTap: () {
-                        // 3. Logika untuk kembali ke Login Screen
                         Navigator.of(context).pushAndRemoveUntil(
                           MaterialPageRoute(
                               builder: (context) => const LoginScreen()),
@@ -115,7 +113,6 @@ class DashboardScreen extends StatelessWidget {
   }
 }
 
-// Widget Tombol Kustom dengan Painter yang sudah diperbaiki
 class DashboardButton extends StatelessWidget {
   final Widget iconWidget;
   final String text;
@@ -161,7 +158,6 @@ class DashboardButton extends StatelessWidget {
   }
 }
 
-// CustomPainter untuk Tombol (yang sudah diperbaiki)
 class PersonaButtonPainter extends CustomPainter {
   final int seed;
 

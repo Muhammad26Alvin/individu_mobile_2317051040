@@ -34,10 +34,8 @@ class _ChatScreenState extends State<ChatScreen> {
           ),
           child: Column(
             children: [
-              // Header
               _buildHeader(context),
               
-              // Daftar Pesan
               Expanded(
                 child: Stack(
                   children: [
