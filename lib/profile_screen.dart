@@ -11,9 +11,7 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // 1. Latar belakang disamakan dengan halaman lain
       backgroundColor: kPrimaryRed,
-      // AppBar kustom agar menyatu dengan tema
       appBar: AppBar(
         title: const Text(
           'Profile',
@@ -25,25 +23,20 @@ class ProfileScreen extends StatelessWidget {
         ),
         backgroundColor: kBlack,
         elevation: 0,
-        iconTheme: const IconThemeData(color: kOffWhite), // Agar tombol kembali berwarna putih
+        iconTheme: const IconThemeData(color: kOffWhite),
       ),
       body: SafeArea(
         child: Container(
-          // 2. Border putih khas Persona
           margin: const EdgeInsets.all(12.0),
           decoration: BoxDecoration(
             border: Border.all(color: kOffWhite, width: 3),
-            color: kBlack.withOpacity(0.2), // Sedikit transparan
+            color: kBlack.withOpacity(0.2),
           ),
-          // --- PERBAIKAN DI SINI ---
-          // 'const' dihapus dari Padding dan Column
           child: Padding(
             padding: const EdgeInsets.all(24.0),
-            // 3. Menggunakan Column untuk menata konten
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: const [ // 'const' di sini tidak masalah karena isinya bisa di-evaluasi
-                // Avatar/Foto Profil
+              children: const [
                 CircleAvatar(
                   radius: 60,
                   backgroundColor: kOffWhite,
@@ -55,9 +48,8 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 24),
 
-                // Nama Pengguna
                 Text(
-                  'Phantom Thief', // Ganti dengan nama user asli
+                  'Muhammad Alvin',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Persona1',
@@ -68,9 +60,8 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 8),
 
-                // Email Pengguna
                 Text(
-                  'joker@phantom-thieves.jp', // Ganti dengan email user asli
+                  'joker@phantom-thieves.jp',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Persona',
@@ -80,12 +71,9 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 32),
 
-                // --- Widget yang menyebabkan error jika parent-nya const ---
-                // Divider tidak memiliki constructor 'const', jadi parent-nya tidak boleh const.
                 Divider(color: kOffWhite, thickness: 2),
                 SizedBox(height: 16),
 
-                // Bio/Deskripsi
                 Text(
                   'Stealing hearts to make the world a better place.',
                   textAlign: TextAlign.center,

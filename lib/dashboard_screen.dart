@@ -9,8 +9,35 @@ const Color kPrimaryRed = Color(0xFFC81D1D);
 const Color kOffWhite = Color(0xFFFFECCE);
 const Color kBlack = Color(0xFF000000);
 
+class _DashboardItem {
+  final Widget iconWidget;
+  final String text;
+  final void Function(BuildContext) onTap;
+
+  _DashboardItem({
+    required this.iconWidget,
+    required this.text,
+    required this.onTap,
+  });
+}
+
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
+
+  void _navigateToProfile(BuildContext context) {
+    Navigator.of(context).push(MaterialPageRoute(builder: (context) => const ProfileScreen()));
+  }
+
+  void _navigateToChat(BuildContext context) {
+    Navigator.of(context).push(MaterialPageRoute(builder: (context) => const ChatScreen()));
+  }
+
+  void _logout(BuildContext context) {
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (context) => const LoginScreen()),
+      (Route<dynamic> route) => false,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -22,93 +49,76 @@ class DashboardScreen extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border.all(color: kOffWhite, width: 3),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: _buildDashboardContent(context),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDashboardContent(BuildContext context) {
+    final List<_DashboardItem> menuItems = [
+      _DashboardItem(
+        iconWidget: const Icon(Icons.person, color: kOffWhite, size: 24),
+        text: 'Profile',
+        onTap: _navigateToProfile,
+      ),
+      _DashboardItem(
+        iconWidget: const Icon(Icons.chat_bubble, color: kOffWhite, size: 24),
+        text: 'Chat',
+        onTap: _navigateToChat,
+      ),
+      _DashboardItem(
+        iconWidget: const Icon(Icons.logout, color: kOffWhite, size: 24),
+        text: 'Logout',
+        onTap: _logout,
+      ),
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // 1. Header
+        Container(
+          color: kBlack,
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // 1. Header
-              Container(
-                color: kBlack,
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Image.asset(
-                      'images/locolored.png',
-                      height: 50,
-                    ),
-                    const SizedBox(width: 16),
-                    const Text(
-                      'Dashboard',
-                      style: TextStyle(
-                        fontFamily: 'Persona1',
-                        fontSize: 32,
-                        color: kOffWhite,
-                      ),
-                    ),
-                  ],
-                ),
+              Image.asset(
+                'images/locolored.png',
+                height: 50,
               ),
-              const SizedBox(height: 24),
-
-              // 2. Daftar Tombol Menu dengan Navigasi
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Column(
-                  children: [
-                    DashboardButton(
-                      iconWidget: const Icon(
-                        Icons.person,
-                        color: kOffWhite,
-                        size: 24,
-                      ),
-                      text: 'Profile',
-                      onTap: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                              builder: (context) => const ProfileScreen()),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 20),
-                    DashboardButton(
-                      iconWidget: const Icon(
-                        Icons.chat_bubble,
-                        color: kOffWhite,
-                        size: 24,
-                      ),
-                      text: 'Chat',
-                      onTap: () {
-                        // Navigasi ke ChatScreen yang baru
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                              builder: (context) => const ChatScreen()),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 20),
-
-                    DashboardButton(
-                      iconWidget: const Icon(
-                        Icons.logout,
-                        color: kOffWhite,
-                        size: 24,
-                      ),
-                      text: 'Logout',
-                      onTap: () {
-                        Navigator.of(context).pushAndRemoveUntil(
-                          MaterialPageRoute(
-                              builder: (context) => const LoginScreen()),
-                          (Route<dynamic> route) => false,
-                        );
-                      },
-                    ),
-                  ],
+              const SizedBox(width: 16),
+              const Text(
+                'Dashboard',
+                style: TextStyle(
+                  fontFamily: 'Persona1',
+                  fontSize: 32,
+                  color: kOffWhite,
                 ),
               ),
             ],
           ),
         ),
-      ),
+        const SizedBox(height: 24),
+
+        // 2. Daftar Tombol Menu dengan ListView
+        Expanded(
+          child: ListView.separated(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            itemCount: menuItems.length,
+            itemBuilder: (context, index) {
+              final item = menuItems[index];
+              return DashboardButton(
+                iconWidget: item.iconWidget,
+                text: item.text,
+                onTap: () => item.onTap(context),
+              );
+            },
+            separatorBuilder: (context, index) => const SizedBox(height: 20),
+          ),
+        ),
+      ],
     );
   }
 }
